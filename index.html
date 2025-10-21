@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DapNok - Beli Nokos Terpercaya</title>
+    <style>
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff9a00, #ff2070);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 32, 112, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #a0a0c0;
+            margin-bottom: 30px;
+        }
+
+        /* Card Produk */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff9a00, #ff2070);
+        }
+
+        .product-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .product-desc {
+            color: #b0b0d0;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ff9a00;
+            margin-bottom: 20px;
+        }
+
+        .btn-buy {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #ff9a00, #ff2070);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-buy:hover {
+            background: linear-gradient(45deg, #ff2070, #ff9a00);
+            box-shadow: 0 5px 15px rgba(255, 32, 112, 0.4);
+        }
+
+        /* Section Pembayaran */
+        .payment-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff9a00, #ff2070);
+        }
+
+        .payment-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .qris-container {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .qris-image {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-steps {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .step {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: linear-gradient(45deg, #ff9a00, #ff2070);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            color: #b0b0d0;
+        }
+
+        .step-text strong {
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            color: #a0a0c0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: #b0b0d0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ff9a00;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-info {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">DapNok</h1>
+            <p class="tagline">Layanan Nomor Kosong Terpercaya - Cepat, Aman, dan Terjangkau</p>
+        </header>
+
+        <main>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3 class="product-name">Paket Basic</h3>
+                    <p class="product-desc">Nokos untuk verifikasi aplikasi biasa, masa aktif 7 hari</p>
+                    <div class="product-price">Rp 5.000</div>
+                    <a href="#" class="btn-buy">Beli Sekarang</a>
+                </div>
+                
+                <div class="product-card">
+                    <h3 class="product-name">Paket Standard</h3>
+                    <p class="product-desc">Nokos untuk verifikasi aplikasi premium, masa aktif 30 hari</p>
+                    <div class="product-price">Rp 15.000</div>
+                    <a href="#" class="btn-buy">Beli Sekarang</a>
+                </div>
+                
+                <div class="product-card">
+                    <h3 class="product-name">Paket Premium</h3>
+                    <p class="product-desc">Nokos untuk semua keperluan, masa aktif 60 hari</p>
+                    <div class="product-price">Rp 25.000</div>
+                    <a href="#" class="btn-buy">Beli Sekarang</a>
+                </div>
+            </div>
+
+            <div class="payment-section">
+                <h2 class="section-title">Metode Pembayaran</h2>
+                <div class="payment-info">
+                    <div class="qris-container">
+                        <h3>Scan QRIS untuk Pembayaran</h3>
+                        <img src="https://files.catbox.moe/mt63jd.jpg" alt="QRIS DapNok" class="qris-image">
+                        <p style="margin-top: 15px; color: #b0b0d0;">Scan kode QR di atas untuk melakukan pembayaran</p>
+                    </div>
+                    
+                    <div class="payment-steps">
+                        <h3>Cara Pembayaran:</h3>
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Pilih paket nokos yang diinginkan</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Klik tombol <strong>"Beli Sekarang"</strong></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Lakukan pembayaran dengan scan QRIS di atas</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Konfirmasi pembayaran dan terima nokos via WhatsApp/Email</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 DapNok - Layanan Nomor Kosong Terpercaya</p>
+            <div class="footer-links">
+                <a href="#">Kebijakan Privasi</a>
+                <a href="#">Syarat & Ketentuan</a>
+                <a href="#">Bantuan</a>
+                <a href="#">Kontak Kami</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Menambahkan interaksi sederhana pada tombol beli
+        document.querySelectorAll('.btn-buy').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.parentElement.querySelector('.product-name').textContent;
+                const productPrice = this.parentElement.querySelector('.product-price').textContent;
+                
+                alert(`Anda memilih ${productName} seharga ${productPrice}. Silakan lakukan pembayaran melalui QRIS yang tersedia.`);
+                
+                // Scroll ke bagian pembayaran
+                document.querySelector('.payment-section').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
